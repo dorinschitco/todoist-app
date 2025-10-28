@@ -68,3 +68,73 @@ npm install
 | **Icons** | Unicode or Heroicons | N/A or 2.x | Delete button, UI icons | Simple Unicode symbols (✓, ✕) or minimal icon library if needed. Keeps bundle small. |
 
 ---
+
+## Project Structure
+
+```
+todoist-app/
+├── node_modules/
+├── public/
+│   └── favicon.ico                 # App favicon
+├── src/
+│   ├── components/
+│   │   ├── TaskInput/
+│   │   │   ├── TaskInput.jsx       # Task input component
+│   │   │   ├── TaskInput.module.css
+│   │   │   └── TaskInput.test.jsx
+│   │   ├── TaskList/
+│   │   │   ├── TaskList.jsx        # Task list container
+│   │   │   ├── TaskList.module.css
+│   │   │   └── TaskList.test.jsx
+│   │   ├── TaskItem/
+│   │   │   ├── TaskItem.jsx        # Individual task component
+│   │   │   ├── TaskItem.module.css
+│   │   │   └── TaskItem.test.jsx
+│   │   └── ErrorBoundary/
+│   │       └── ErrorBoundary.jsx   # Error boundary for error handling
+│   ├── services/
+│   │   ├── localStorage.js         # Local Storage service
+│   │   └── localStorage.test.js    # Storage service tests
+│   ├── styles/
+│   │   ├── global.css              # Global styles and CSS variables
+│   │   └── reset.css               # CSS reset (optional)
+│   ├── utils/
+│   │   ├── taskHelpers.js          # Task utility functions (ID generation, validation)
+│   │   └── taskHelpers.test.js
+│   ├── App.jsx                     # Root application component
+│   ├── App.module.css              # App-level styles
+│   ├── App.test.jsx                # App integration tests
+│   └── main.jsx                    # Application entry point
+├── .eslintrc.cjs                   # ESLint configuration
+├── .prettierrc                     # Prettier configuration
+├── .gitignore
+├── index.html                      # HTML entry point (Vite)
+├── jest.config.js                  # Jest configuration
+├── package.json
+├── vite.config.js                  # Vite configuration
+└── README.md
+```
+
+### File Organization Principles
+
+**Component-Based Folders:**
+- Each component gets its own folder containing component file, CSS Module, and test file
+- Co-locates related files for better maintainability
+- Makes components self-contained and portable
+
+**Services Layer:**
+- Isolates data persistence logic (`localStorage.js`) from UI components
+- Maintains separation of concerns (UI vs. data)
+- Makes testing easier through clear boundaries
+
+**Utilities:**
+- Pure functions for task operations (ID generation with `Date.now()` or UUID, validation)
+- Reusable helper functions separate from components
+
+**Naming Conventions:**
+- Components: PascalCase (e.g., `TaskInput.jsx`)
+- CSS Modules: `[ComponentName].module.css`
+- Services/Utils: camelCase (e.g., `localStorage.js`)
+- Test files: `[fileName].test.jsx` or `[fileName].test.js`
+
+---
