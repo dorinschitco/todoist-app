@@ -219,3 +219,160 @@ export default ComponentName;
 - Helper Functions: Descriptive verb phrases (e.g., `generateTaskId`, `validateInput`, `saveToStorage`)
 
 ---
+
+## State Management
+
+### State Organization
+
+This application uses React Hooks for all state management - no external state management library is needed. All application state lives in the `App.jsx` component and is passed down to children via props.
+
+**Task Data Structure:**
+```javascript
+{
+  id: 1234567890123,           // Unique ID (timestamp or UUID)
+  text: 'Buy groceries',       // Task description
+  completed: false,            // Completion status
+  createdAt: 1234567890123     // Timestamp for ordering
+}
+```
+
+### State Management Template
+
+Complete state management pattern for `App.jsx`:
+
+```jsx
+import { useState, useEffect } from 'react';
+import TaskInput from './components/TaskInput/TaskInput';
+import TaskList from './components/TaskList/TaskList';
+import { saveTasks, loadTasks } from './services/localStorage';
+import { generateTaskId, validateTaskText } from './utils/taskHelpers';
+import styles from './App.module.css';
+
+function App() {
+  // ========== STATE ==========
+  const [tasks, setTasks] = useState([]);
+  const [error, setError] = useState(null);
+
+  // ========== EFFECTS ==========
+
+  // Load tasks from Local Storage on mount
+  useEffect(() => {
+    try {
+      const loadedTasks = loadTasks();
+      setTasks(loadedTasks);
+      setError(null);
+    } catch (err) {
+      console.error('Failed to load tasks:', err);
+      setError('Unable to load tasks. Please check your browser settings.');
+    }
+  }, []); // Empty dependency array - run once on mount
+
+  // Save tasks to Local Storage whenever tasks change
+  useEffect(() => {
+    if (tasks.length >= 0) {
+      try {
+        saveTasks(tasks);
+        setError(null);
+      } catch (err) {
+        console.error('Failed to save tasks:', err);
+        setError('Unable to save tasks. Please check your browser settings.');
+      }
+    }
+  }, [tasks]); // Re-run when tasks change
+
+  // ========== TASK OPERATIONS ==========
+
+  const handleAddTask = (taskText) => {
+    if (!validateTaskText(taskText)) return;
+
+    const newTask = {
+      id: generateTaskId(),
+      text: taskText.trim(),
+      completed: false,
+      createdAt: Date.now(),
+    };
+
+    setTasks((prevTasks) => [newTask, ...prevTasks]); // Prepend (newest first)
+  };
+
+  const handleDeleteTask = (taskId) => {
+    setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
+  };
+
+  const handleToggleComplete = (taskId) => {
+    setTasks((prevTasks) =>
+      prevTasks.map((task) =>
+        task.id === taskId ? { ...task, completed: !task.completed } : task
+      )
+    );
+  };
+
+  const handleEditTask = (taskId, newText) => {
+    if (!validateTaskText(newText)) return;
+
+    setTasks((prevTasks) =>
+      prevTasks.map((task) =>
+        task.id === taskId ? { ...task, text: newText.trim() } : task
+      )
+    );
+  };
+
+  const handleDismissError = () => {
+    setError(null);
+  };
+
+  // ========== RENDER ==========
+
+  return (
+    <div className={styles.app}>
+      <header className={styles.header}>
+        <h1>Simple To Do List</h1>
+      </header>
+
+      {error && (
+        <div className={styles.errorBanner} role="alert">
+          <p>{error}</p>
+          <button onClick={handleDismissError} aria-label="Dismiss error">✕</button>
+        </div>
+      )}
+
+      <main className={styles.main}>
+        <TaskInput onAddTask={handleAddTask} />
+        <TaskList
+          tasks={tasks}
+          onToggleComplete={handleToggleComplete}
+          onDeleteTask={handleDeleteTask}
+          onEditTask={handleEditTask}
+        />
+      </main>
+    </div>
+  );
+}
+
+export default App;
+```
+
+### State Management Principles
+
+**Single Source of Truth:**
+- All task data lives in `App.jsx` state
+- Child components receive data via props and communicate changes via callbacks
+- No duplicate state across components
+
+**Unidirectional Data Flow:**
+- Data flows down: App → TaskList → TaskItem
+- Events flow up: TaskItem → TaskList → App
+- Clear parent-child communication through props
+
+**Immutable State Updates:**
+- Always use functional updates: `setTasks((prev) => ...)`
+- Never mutate state directly
+- Create new arrays/objects: `[...prevTasks]`, `{ ...task }`
+
+**Automatic Persistence:**
+- `useEffect` hook watches `tasks` array
+- Automatically saves to Local Storage on every change
+- Loads on initial mount
+- Error handling for Local Storage failures (NFR10)
+
+---
