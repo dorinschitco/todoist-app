@@ -376,3 +376,174 @@ export default App;
 - Error handling for Local Storage failures (NFR10)
 
 ---
+## Styling Guidelines
+
+### Styling Approach
+
+This project uses **CSS Modules** for component-level styling and a **global CSS file** for theme variables. This provides scoped styles without runtime overhead while maintaining a consistent design system.
+
+**Key Principles:**
+- CSS Modules for all component styles (scoped by default)
+- CSS Custom Properties (variables) for theme consistency
+- Modern CSS features (Grid, Flexbox, Custom Properties)
+- Mobile-first responsive design
+- WCAG AA color contrast requirements (4.5:1 ratio)
+
+### Global Theme Variables
+
+```css
+/* src/styles/global.css */
+
+:root {
+  /* Colors */
+  --color-background: #ffffff;
+  --color-surface: #f8f9fa;
+  --color-border: #e9ecef;
+  --color-text-primary: #212529;
+  --color-text-secondary: #6c757d;
+  --color-text-muted: #adb5bd;
+  --color-primary: #007bff;
+  --color-primary-hover: #0056b3;
+  --color-danger: #dc3545;
+  --color-danger-hover: #c82333;
+  --color-success: #28a745;
+  --color-task-completed: #6c757d;
+  --color-task-active: var(--color-text-primary);
+
+  /* Typography */
+  --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+                      'Helvetica Neue', Arial, sans-serif;
+  --font-size-base: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-size-sm: 14px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 600;
+  --line-height-base: 1.5;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+
+  /* Layout */
+  --max-width-content: 600px;
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+  /* Transitions */
+  --transition-fast: 150ms ease-in-out;
+  --transition-base: 250ms ease-in-out;
+}
+
+/* Base Styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Focus Styles (Accessibility) */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+```
+
+### Component Styling Pattern
+
+Example CSS Module (`TaskItem.module.css`):
+
+```css
+.taskItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  transition: box-shadow var(--transition-fast);
+}
+
+.taskItem:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.checkbox {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.taskText {
+  flex: 1;
+  font-size: var(--font-size-base);
+  color: var(--color-task-active);
+  word-break: break-word;
+}
+
+.taskText.completed {
+  color: var(--color-task-completed);
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.deleteButton {
+  flex-shrink: 0;
+  padding: var(--spacing-sm);
+  background: none;
+  border: none;
+  color: var(--color-danger);
+  font-size: var(--font-size-lg);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.taskItem:hover .deleteButton {
+  opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+  .taskItem {
+    padding: var(--spacing-sm);
+    gap: var(--spacing-sm);
+  }
+
+  .deleteButton {
+    opacity: 1; /* Always visible on mobile */
+  }
+}
+```
+
+### Styling Best Practices
+
+1. **Use CSS Custom Properties** for colors, spacing, typography
+2. **CSS Modules Class Naming:** camelCase (`.taskItem`, `.addButton`)
+3. **Responsive Design:** Mobile-first with `@media (min-width: 768px)` for larger screens
+4. **Accessibility:** 4.5:1 contrast ratio, focus indicators on all interactive elements
+5. **Animations:** Use CSS transitions (150-250ms), respect `prefers-reduced-motion`
+6. **Performance:** Use `transform` and `opacity` for animations, avoid expensive properties
+
+---
