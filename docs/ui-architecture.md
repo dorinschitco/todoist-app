@@ -138,3 +138,84 @@ todoist-app/
 - Test files: `[fileName].test.jsx` or `[fileName].test.js`
 
 ---
+
+## Component Standards
+
+### Component Template
+
+```jsx
+import { useState } from 'react';
+import PropTypes from 'prop-types';
+import styles from './ComponentName.module.css';
+
+/**
+ * ComponentName - Brief description of what this component does
+ *
+ * @param {Object} props - Component props
+ * @param {string} props.exampleProp - Description of prop
+ */
+function ComponentName({ exampleProp, onExampleEvent }) {
+  // State management
+  const [localState, setLocalState] = useState('');
+
+  // Event handlers
+  const handleEvent = () => {
+    // Handle event logic
+    onExampleEvent?.();
+  };
+
+  // Render
+  return (
+    <div className={styles.container}>
+      <p className={styles.text}>{exampleProp}</p>
+      <button
+        onClick={handleEvent}
+        className={styles.button}
+        aria-label="Descriptive label for accessibility"
+      >
+        Action
+      </button>
+    </div>
+  );
+}
+
+// PropTypes for runtime validation
+ComponentName.propTypes = {
+  exampleProp: PropTypes.string.isRequired,
+  onExampleEvent: PropTypes.func,
+};
+
+// Default props (optional)
+ComponentName.defaultProps = {
+  onExampleEvent: null,
+};
+
+export default ComponentName;
+```
+
+### Naming Conventions
+
+**Components:**
+- File Names: PascalCase matching component name (e.g., `TaskInput.jsx`, `TaskList.jsx`)
+- Component Names: PascalCase, descriptive and specific (e.g., `TaskItem`, not `Item`)
+- Folder Names: Match component name exactly (e.g., `TaskInput/TaskInput.jsx`)
+
+**CSS Modules:**
+- File Names: `[ComponentName].module.css` (e.g., `TaskInput.module.css`)
+- Class Names: camelCase in CSS, accessed as `styles.className` in JSX
+- Examples: `.taskInput`, `.addButton`, `.taskItem`, `.deleteButton`
+
+**Props:**
+- Naming: camelCase for all props (e.g., `taskText`, `isCompleted`, `onTaskDelete`)
+- Event Handlers: Prefix with `on` (e.g., `onTaskAdd`, `onTaskEdit`, `onTaskComplete`)
+- Boolean Props: Prefix with `is`, `has`, or `should` (e.g., `isCompleted`, `hasError`)
+
+**State Variables:**
+- Naming: camelCase and descriptive (e.g., `tasks`, `inputValue`, `isEditing`)
+- Setters: Prefix with `set` (e.g., `setTasks`, `setInputValue`, `setIsEditing`)
+
+**Functions:**
+- Event Handlers: Prefix with `handle` (e.g., `handleSubmit`, `handleDelete`, `handleKeyDown`)
+- Helper Functions: Descriptive verb phrases (e.g., `generateTaskId`, `validateInput`, `saveToStorage`)
+
+---
