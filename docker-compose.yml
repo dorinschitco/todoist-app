@@ -64,6 +64,7 @@ services:
       - "3000:3000"
     volumes:
       - ./backend:/app
+      - node_modules:/app/node_modules
     networks:
       - todoist-network
     depends_on:
@@ -71,12 +72,14 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-    command: npm run start:dev
+    command: sh -c "npm install --legacy-peer-deps && npx nest start --watch"
 
 volumes:
   postgres_data:
     driver: local
   redis_data:
+    driver: local
+  node_modules:
     driver: local
 
 networks:
