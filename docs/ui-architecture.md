@@ -547,3 +547,108 @@ Example CSS Module (`TaskItem.module.css`):
 6. **Performance:** Use `transform` and `opacity` for animations, avoid expensive properties
 
 ---
+
+## Testing Requirements
+
+### Component Test Template
+
+```jsx
+import { render, screen, fireEvent } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import TaskInput from './TaskInput';
+
+describe('TaskInput', () => {
+  test('renders input field and add button', () => {
+    render(<TaskInput onAddTask={() => {}} />);
+
+    const input = screen.getByPlaceholderText(/what needs to be done/i);
+    const button = screen.getByRole('button', { name: /add/i });
+
+    expect(input).toBeInTheDocument();
+    expect(button).toBeInTheDocument();
+  });
+
+  test('calls onAddTask with input value when form is submitted', async () => {
+    const handleAddTask = jest.fn();
+    const user = userEvent.setup();
+
+    render(<TaskInput onAddTask={handleAddTask} />);
+
+    const input = screen.getByPlaceholderText(/what needs to be done/i);
+    await user.type(input, 'Buy groceries');
+    await user.keyboard('{Enter}');
+
+    expect(handleAddTask).toHaveBeenCalledWith('Buy groceries');
+  });
+
+  test('prevents submission of empty tasks', async () => {
+    const handleAddTask = jest.fn();
+    const user = userEvent.setup();
+
+    render(<TaskInput onAddTask={handleAddTask} />);
+
+    const input = screen.getByPlaceholderText(/what needs to be done/i);
+    await user.type(input, '   '); // Only whitespace
+    await user.keyboard('{Enter}');
+
+    expect(handleAddTask).not.toHaveBeenCalled();
+  });
+
+  test('clears input after successful submission', async () => {
+    const handleAddTask = jest.fn();
+    const user = userEvent.setup();
+
+    render(<TaskInput onAddTask={handleAddTask} />);
+
+    const input = screen.getByPlaceholderText(/what needs to be done/i);
+    await user.type(input, 'Buy groceries');
+    await user.keyboard('{Enter}');
+
+    expect(input).toHaveValue('');
+  });
+});
+```
+
+### Testing Best Practices
+
+1. **Unit Tests:** Test individual components and functions in isolation
+2. **Integration Tests:** Test component interactions (e.g., App with TaskList and TaskInput)
+3. **Coverage Goals:** Aim for >70% code coverage for services and core logic
+4. **Test Structure:** Arrange-Act-Assert pattern
+5. **Mock External Dependencies:** Mock Local Storage API, avoid actual browser storage in tests
+6. **Descriptive Test Names:** Use clear descriptions of expected behavior
+7. **Test User Behavior:** Focus on what users see and do, not implementation details
+8. **Accessibility Testing:** Verify ARIA labels and keyboard navigation
+
+### Testing Priorities
+
+**High Priority (Must Test):**
+- `localStorage.js`: saveTasks(), loadTasks(), error handling
+- `taskHelpers.js`: generateTaskId(), validateTaskText()
+- Task CRUD operations: add, delete, toggle complete, edit
+- Input validation: empty task prevention, whitespace handling
+- Error boundary: catches errors and displays fallback
+
+**Medium Priority (Should Test):**
+- Component rendering with various props
+- User interactions: Enter key, button clicks, checkbox toggles
+- Conditional rendering: empty state, error banner
+
+**Mock Local Storage Setup:**
+
+```javascript
+beforeEach(() => {
+  const localStorageMock = {
+    getItem: jest.fn(),
+    setItem: jest.fn(),
+    clear: jest.fn(),
+  };
+  global.localStorage = localStorageMock;
+});
+
+afterEach(() => {
+  jest.clearAllMocks();
+});
+```
+
+---
