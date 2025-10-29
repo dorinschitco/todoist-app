@@ -26,7 +26,9 @@ export class User {
   @UpdateDateColumn({ name: 'updated_at' })
   updatedAt: Date;
 
-  // Relationship with tasks (will be uncommented when Task entity is created)
-  // @OneToMany(() => Task, (task) => task.user)
-  // tasks: Task[];
+  @OneToMany(() => Task, (task) => task.user)
+  tasks: Task[];
 }
+
+// Import Task after the class to avoid circular dependency issues
+import { Task } from '../../tasks/entities/task.entity';
