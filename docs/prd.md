@@ -1,8 +1,8 @@
 *# Simple To Do List App Product Requirements Document (PRD)
 
-**Version:** 1.0
-**Date:** 2025-10-28
-**Status:** ✅ Complete
+**Version:** 2.0
+**Date:** 2025-10-29
+**Status:** 🔄 Backend Complete | Frontend Pending
 
 ---
 
@@ -11,22 +11,28 @@
 ### Goals
 
 - Deliver a clean, minimalist todo list application demonstrating core CRUD operations
-- Showcase fundamental web development skills and clean code architecture
-- Create a portfolio-quality demo completable within 1-3 days
-- Provide zero-friction task management with instant usability
-- Maintain strict MVP scope to avoid feature bloat and ensure polish
+- Showcase full-stack development skills with modern React frontend and NestJS backend
+- Create a portfolio-quality demo demonstrating professional architecture
+- Provide secure, multi-user task management with JWT authentication
+- Maintain clean code architecture and comprehensive API documentation
+- Deploy production-ready full-stack application
 
 ### Background Context
 
-The Simple To Do List App addresses a common problem in task management: feature bloat that makes simple operations complex. Many existing todo applications overwhelm users with unnecessary features, steep learning curves, and complicated workflows when they simply need to track daily tasks.
+The Simple To Do List App demonstrates modern full-stack web development practices through a well-understood problem domain. The application has evolved from the original frontend-only concept to a complete full-stack architecture, showcasing both backend API development and frontend React skills.
 
-This project serves dual purposes. For developers and technical reviewers, it demonstrates proficiency with fundamental web development patterns, clean architecture, and best practices through a well-understood problem domain. For end users, it provides a straightforward, distraction-free tool for task tracking without the overhead of accounts, synchronization, or excessive features. The application uses browser Local Storage for persistence, requiring no backend infrastructure and ensuring user privacy through local-only data storage.
+**Architecture Evolution:** The project initially planned for a simple React app with Local Storage. During development, the scope expanded to include a production-ready backend API, enabling multi-user functionality, secure authentication, and proper data persistence. This scope change enhances the portfolio value by demonstrating full-stack capabilities.
+
+**For developers and technical reviewers:** The backend demonstrates NestJS/TypeScript proficiency, RESTful API design, JWT authentication, PostgreSQL integration, Docker containerization, and Swagger documentation. The frontend (pending) will showcase React development, API integration, state management, and responsive UI design.
+
+**For end users:** A secure, multi-user task management application with account creation, authentication, and persistent task storage accessible from any device.
 
 ### Change Log
 
 | Date | Version | Description | Author |
 |------|---------|-------------|--------|
 | 2025-10-28 | 1.0 | Initial PRD creation from Project Brief | John (PM) |
+| 2025-10-29 | 2.0 | Added Epic 0: Backend API Infrastructure with completed user stories for Auth, Users, and Tasks modules | John (PM) |
 
 ---
 
@@ -317,23 +323,200 @@ Target **WCAG AA compliance** to ensure the application is usable by people with
 
 ## Epic List
 
-### Epic 1: Foundation & Core Task Management
+### Epic 0: Backend API Infrastructure ✅ COMPLETE
 
-**Goal:** Establish project foundation and deliver basic task management functionality (add, view, delete tasks with persistence).
+**Goal:** Build production-ready REST API with NestJS, PostgreSQL database, JWT authentication, and complete task management endpoints.
 
-**Value:** Users can create and delete tasks that persist across browser sessions. Fully functional development environment and deployable application baseline.
+**Value:** Secure, scalable backend API that handles user authentication and task CRUD operations with proper authorization. API fully documented with Swagger.
 
----
-
-### Epic 2: Enhanced Interactions & Production Readiness
-
-**Goal:** Complete MVP feature set with task editing and completion, add comprehensive testing, polish UX, ensure accessibility, and deploy to production.
-
-**Value:** Full CRUD functionality, tested and production-ready application with polished UX, accessible to WCAG AA standards, and live deployment.
+**Status:** ✅ Complete (2025-10-29)
 
 ---
 
-## Epic 1: Foundation & Core Task Management
+### Epic 1: Frontend Foundation & Core Task Management
+
+**Goal:** Establish React frontend project and deliver basic task management UI with API integration.
+
+**Value:** Users can register, login, and manage tasks through a polished web interface connected to the backend API.
+
+**Status:** 📋 Pending
+
+---
+
+### Epic 2: Enhanced Frontend & Production Readiness
+
+**Goal:** Complete MVP feature set with task editing UI, comprehensive testing, UX polish, accessibility, and deploy full-stack app to production.
+
+**Value:** Full-stack tested and production-ready application with polished UX, accessible to WCAG AA standards, and live deployment.
+
+**Status:** 📋 Pending
+
+---
+
+## Epic 0: Backend API Infrastructure ✅ COMPLETE
+
+**Expanded Goal:** Build a secure, RESTful API using NestJS with TypeScript, PostgreSQL for data persistence, and JWT-based authentication. Implement complete user management and task CRUD operations with proper authorization. Deploy using Docker containers for PostgreSQL, Redis, and the NestJS application. By the end of this epic, the backend is production-ready with API documentation via Swagger.
+
+### Story 0.1: Backend Project Setup & Infrastructure ✅
+
+**Status:** ✅ Complete
+
+As a developer,
+I want a properly configured NestJS project with TypeScript, Docker, and development tools,
+So that I have a robust backend development environment following best practices.
+
+#### Acceptance Criteria
+
+1. ✅ NestJS 10.3.2+ project initialized with TypeScript 5.3.3
+2. ✅ Docker Compose configuration for PostgreSQL 16, Redis 7, and NestJS API
+3. ✅ Environment configuration with .env file support
+4. ✅ TypeORM configured for PostgreSQL with synchronize enabled for development
+5. ✅ ESLint and Prettier configured for TypeScript
+6. ✅ Basic health check endpoints (GET /api/v1, GET /api/v1/health)
+7. ✅ Swagger/OpenAPI documentation configured at /api/docs
+8. ✅ CORS enabled for frontend origin
+9. ✅ Global validation pipe configured with class-validator
+10. ✅ API versioning with /api/v1 prefix
+11. ✅ Development server runs with hot reload via docker-compose
+12. ✅ Comprehensive README with setup instructions
+
+**Completed Files:**
+- `backend/package.json`, `backend/tsconfig.json`, `backend/nest-cli.json`
+- `docker-compose.yml`, `backend/Dockerfile`, `backend/.dockerignore`
+- `backend/.env.example`, `backend/.env`
+- `backend/src/main.ts`, `backend/src/app.module.ts`
+- `backend/src/app.controller.ts`, `backend/src/app.service.ts`
+- `backend/README.md`, `README.md`
+
+---
+
+### Story 0.2: User Authentication System ✅
+
+**Status:** ✅ Complete
+
+As a user,
+I want to register an account and login with email/password,
+So that I can securely access my tasks from any device.
+
+#### Acceptance Criteria
+
+1. ✅ User entity created with UUID, email (unique), password (hashed), timestamps
+2. ✅ POST /api/v1/auth/register endpoint accepts email and password
+3. ✅ Password hashed with bcryptjs (10 rounds) before storage
+4. ✅ Email uniqueness validated - returns 409 Conflict if user exists
+5. ✅ POST /api/v1/auth/login endpoint authenticates users
+6. ✅ Invalid credentials return 401 Unauthorized
+7. ✅ Successful authentication returns JWT token (7-day expiration)
+8. ✅ JWT token includes user ID and email in payload
+9. ✅ Response includes both access_token and user object
+10. ✅ Input validation with class-validator (email format, password min length 6)
+11. ✅ Swagger documentation for all auth endpoints
+
+**Completed Files:**
+- `backend/src/users/entities/user.entity.ts`
+- `backend/src/users/users.service.ts`
+- `backend/src/users/users.module.ts`
+- `backend/src/auth/dto/register.dto.ts`
+- `backend/src/auth/dto/login.dto.ts`
+- `backend/src/auth/dto/auth-response.dto.ts`
+- `backend/src/auth/auth.service.ts`
+- `backend/src/auth/auth.controller.ts`
+- `backend/src/auth/auth.module.ts`
+
+---
+
+### Story 0.3: JWT Authorization & Protected Routes ✅
+
+**Status:** ✅ Complete
+
+As a developer,
+I want JWT-based authorization middleware,
+So that API endpoints can verify authenticated users and protect resources.
+
+#### Acceptance Criteria
+
+1. ✅ JWT strategy implemented with Passport.js
+2. ✅ JWT_SECRET and JWT_EXPIRES_IN configured via environment variables
+3. ✅ JwtAuthGuard created for protecting routes
+4. ✅ GET /api/v1/auth/profile endpoint requires valid JWT token
+5. ✅ Invalid/expired tokens return 401 Unauthorized
+6. ✅ User object attached to request for use in controllers
+7. ✅ Bearer token authentication documented in Swagger with @ApiBearerAuth
+
+**Completed Files:**
+- `backend/src/auth/strategies/jwt.strategy.ts`
+- `backend/src/auth/guards/jwt-auth.guard.ts`
+
+---
+
+### Story 0.4: Task CRUD API Implementation ✅
+
+**Status:** ✅ Complete
+
+As a user,
+I want to create, read, update, and delete my tasks via API,
+So that I can manage my todo list programmatically.
+
+#### Acceptance Criteria
+
+1. ✅ Task entity created with UUID, title (max 255), completed (boolean), userId, timestamps
+2. ✅ Many-to-one relationship between Task and User with cascade delete
+3. ✅ POST /api/v1/tasks - Create new task (requires auth)
+4. ✅ GET /api/v1/tasks - List all user's tasks ordered by creation date DESC (requires auth)
+5. ✅ GET /api/v1/tasks/:id - Get single task (requires auth, ownership check)
+6. ✅ PATCH /api/v1/tasks/:id - Update task title/completed (requires auth, ownership check)
+7. ✅ DELETE /api/v1/tasks/:id - Delete task returns 204 No Content (requires auth, ownership check)
+8. ✅ Returns 404 Not Found if task doesn't exist
+9. ✅ Returns 403 Forbidden if user tries to access another user's task
+10. ✅ Input validation for title (required, max 255 chars)
+11. ✅ All endpoints protected with JwtAuthGuard
+12. ✅ Swagger documentation for all task endpoints
+
+**Completed Files:**
+- `backend/src/tasks/entities/task.entity.ts`
+- `backend/src/tasks/dto/create-task.dto.ts`
+- `backend/src/tasks/dto/update-task.dto.ts`
+- `backend/src/tasks/dto/task-response.dto.ts`
+- `backend/src/tasks/tasks.service.ts`
+- `backend/src/tasks/tasks.controller.ts`
+- `backend/src/tasks/tasks.module.ts`
+
+---
+
+### Story 0.5: API Documentation & Testing ✅
+
+**Status:** ✅ Complete
+
+As a developer/API consumer,
+I want comprehensive API documentation and working endpoints,
+So that I can understand and integrate with the API easily.
+
+#### Acceptance Criteria
+
+1. ✅ Swagger UI accessible at http://localhost:3000/api/docs
+2. ✅ All endpoints documented with @ApiTags, @ApiOperation, @ApiResponse
+3. ✅ Request/response schemas documented with @ApiProperty
+4. ✅ Authentication documented with @ApiBearerAuth
+5. ✅ API versioned as /api/v1/*
+6. ✅ Health check endpoints return proper status
+7. ✅ Database tables auto-created via TypeORM synchronize
+8. ✅ All modules registered in app.module.ts
+
+**API Endpoints Available:**
+- `GET /api/v1` - Welcome message
+- `GET /api/v1/health` - Health check
+- `POST /api/v1/auth/register` - User registration
+- `POST /api/v1/auth/login` - User login
+- `GET /api/v1/auth/profile` - Get current user (protected)
+- `POST /api/v1/tasks` - Create task (protected)
+- `GET /api/v1/tasks` - List all tasks (protected)
+- `GET /api/v1/tasks/:id` - Get task (protected)
+- `PATCH /api/v1/tasks/:id` - Update task (protected)
+- `DELETE /api/v1/tasks/:id` - Delete task (protected)
+
+---
+
+## Epic 1: Frontend Foundation & Core Task Management
 
 **Expanded Goal:** Establish a fully functional React application with development environment, build tooling, and code quality tools. Deliver core task management capabilities allowing users to add, view, and delete tasks with automatic persistence to browser Local Storage. By the end of this epic, users have a working todo app they can immediately use, and developers have a solid foundation for further enhancements.
 
@@ -788,10 +971,10 @@ Ensure your architecture supports the 1-3 day timeline, emphasizes clean code an
 
 ---
 
-**PRD Status:** ✅ Complete - Ready for UX and Architecture Phases
+**PRD Status:** 🔄 Backend Complete | Frontend Planning Phase
 
-**Document Version:** 1.0
-**Last Updated:** 2025-10-28
-**Next Phase:** UX Specification & Technical Architecture
+**Document Version:** 2.0
+**Last Updated:** 2025-10-29
+**Next Phase:** Frontend Implementation (Epic 1 & Epic 2)
 
 ---
