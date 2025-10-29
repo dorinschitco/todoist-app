@@ -2,7 +2,7 @@
 
 **Version:** 1.0
 **Date:** 2025-10-28
-**Status:** In Progress
+**Status:** ✅ Complete
 
 ---
 
@@ -650,5 +650,230 @@ afterEach(() => {
   jest.clearAllMocks();
 });
 ```
+
+---
+
+## Environment Configuration
+
+This application requires **no environment variables** for the MVP. All data is stored locally in the browser using Local Storage API.
+
+### Development Environment
+
+No `.env` file required. The application runs entirely client-side with no API endpoints, authentication tokens, or external service configurations.
+
+### Production Environment
+
+For production deployment (Vercel/Netlify):
+- **No environment variables needed**
+- Static site deployment only
+- All configuration is build-time (Vite config)
+
+### Future Considerations (Post-MVP)
+
+If the application evolves to include backend services:
+
+```bash
+# .env.example (for future reference)
+VITE_API_URL=https://api.example.com
+VITE_API_KEY=your_api_key_here
+```
+
+**Note:** Vite requires `VITE_` prefix for environment variables to be exposed to client-side code.
+
+---
+
+## Frontend Developer Standards
+
+### Critical Coding Rules
+
+**1. Never Mutate State Directly**
+```javascript
+// ❌ WRONG - Direct mutation
+tasks.push(newTask);
+setTasks(tasks);
+
+// ✓ CORRECT - Create new array
+setTasks([...tasks, newTask]);
+```
+
+**2. Always Use Functional State Updates**
+```javascript
+// ❌ WRONG - Relies on closure
+setTasks(tasks.filter(t => t.id !== id));
+
+// ✓ CORRECT - Uses previous state
+setTasks((prevTasks) => prevTasks.filter(t => t.id !== id));
+```
+
+**3. Prevent XSS by Never Using dangerouslySetInnerHTML**
+```javascript
+// ❌ WRONG - XSS vulnerability
+<div dangerouslySetInnerHTML={{__html: taskText}} />
+
+// ✓ CORRECT - React escapes by default
+<div>{taskText}</div>
+```
+
+**4. Always Provide ARIA Labels for Interactive Elements**
+```javascript
+// ❌ WRONG - No accessibility
+<button onClick={handleDelete}>✕</button>
+
+// ✓ CORRECT - Screen reader friendly
+<button onClick={handleDelete} aria-label="Delete task">✕</button>
+```
+
+**5. Use CSS Modules, Not Inline Styles**
+```javascript
+// ❌ WRONG - Inline styles
+<div style={{padding: '16px', color: 'blue'}}>
+
+// ✓ CORRECT - CSS Modules
+<div className={styles.taskItem}>
+```
+
+**6. PropTypes Are Required for All Components**
+```javascript
+// ❌ WRONG - No PropTypes
+export default TaskInput;
+
+// ✓ CORRECT - With PropTypes
+TaskInput.propTypes = {
+  onAddTask: PropTypes.func.isRequired,
+};
+export default TaskInput;
+```
+
+**7. Handle Keyboard Events for Accessibility**
+```javascript
+// ❌ WRONG - Only mouse events
+<div onClick={handleClick}>
+
+// ✓ CORRECT - Keyboard accessible
+<button onClick={handleClick} onKeyDown={(e) => e.key === 'Enter' && handleClick()}>
+```
+
+**8. Trim User Input Before Saving**
+```javascript
+// ❌ WRONG - Spaces preserved
+const newTask = { text: inputValue };
+
+// ✓ CORRECT - Trim whitespace
+const newTask = { text: inputValue.trim() };
+```
+
+**9. Validate Input Before Processing**
+```javascript
+// ❌ WRONG - No validation
+const handleSubmit = () => {
+  onAddTask(inputValue);
+};
+
+// ✓ CORRECT - Validate first
+const handleSubmit = () => {
+  if (validateTaskText(inputValue)) {
+    onAddTask(inputValue);
+  }
+};
+```
+
+**10. Use Semantic HTML**
+```javascript
+// ❌ WRONG - Divs for everything
+<div className={styles.header}>
+  <div>My App</div>
+</div>
+
+// ✓ CORRECT - Semantic elements
+<header className={styles.header}>
+  <h1>My App</h1>
+</header>
+```
+
+### Quick Reference
+
+**Common Commands:**
+```bash
+# Development
+npm run dev              # Start dev server (localhost:5173)
+npm run build            # Build for production
+npm run preview          # Preview production build locally
+npm test                 # Run tests
+npm run test:coverage    # Run tests with coverage report
+
+# Code Quality
+npm run lint             # Run ESLint
+npm run format           # Format code with Prettier
+```
+
+**Key Import Patterns:**
+```javascript
+// React hooks
+import { useState, useEffect } from 'react';
+
+// Components
+import TaskInput from './components/TaskInput/TaskInput';
+
+// Services
+import { saveTasks, loadTasks } from './services/localStorage';
+
+// Utilities
+import { generateTaskId, validateTaskText } from './utils/taskHelpers';
+
+// CSS Modules
+import styles from './Component.module.css';
+
+// PropTypes
+import PropTypes from 'prop-types';
+```
+
+**File Naming:**
+- Components: `TaskInput.jsx` (PascalCase)
+- Services: `localStorage.js` (camelCase)
+- CSS Modules: `TaskInput.module.css`
+- Tests: `TaskInput.test.jsx`
+
+**Common Patterns:**
+
+**Controlled Input:**
+```javascript
+const [value, setValue] = useState('');
+
+<input
+  value={value}
+  onChange={(e) => setValue(e.target.value)}
+  onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
+/>
+```
+
+**Conditional Rendering:**
+```javascript
+{error && <div role="alert">{error}</div>}
+{tasks.length === 0 && <p>No tasks yet!</p>}
+```
+
+**Array Mapping:**
+```javascript
+{tasks.map((task) => (
+  <TaskItem key={task.id} task={task} />
+))}
+```
+
+**Local Storage Pattern:**
+```javascript
+// Save
+localStorage.setItem('todoTasks', JSON.stringify(tasks));
+
+// Load
+const tasks = JSON.parse(localStorage.getItem('todoTasks') || '[]');
+```
+
+---
+
+**Architecture Document Status:** ✅ Complete
+
+**Document Version:** 1.0
+**Last Updated:** 2025-10-28
+**Next Phase:** Begin Development (Story 1.1: Project Setup)
 
 ---
