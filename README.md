@@ -1,98 +1,282 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Simple To Do List App
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A full-stack todo list application with React frontend and NestJS backend.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Project Overview
 
-## Description
+This is a simple, production-ready todo list application demonstrating modern full-stack development practices with:
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- **Frontend:** React 18+ with Vite, CSS Modules
+- **Backend:** NestJS with TypeScript
+- **Database:** PostgreSQL 16
+- **Cache:** Redis 7
+- **Infrastructure:** Docker & Docker Compose for Linux
 
-## Project setup
+## Quick Start
+
+### Prerequisites
+
+- Docker >= 24.0
+- Docker Compose >= 2.23
+- Node.js >= 20.11.0 (optional, for local development)
+
+### Start the Backend
 
 ```bash
-$ npm install
+# From project root
+docker-compose up -d
+
+# Install backend dependencies (first time only)
+docker-compose exec api npm install
+
+# View logs
+docker-compose logs -f api
 ```
 
-## Compile and run the project
+**Backend will be available at:**
+- API: http://localhost:3000/api/v1
+- Swagger Docs: http://localhost:3000/api/docs
+
+### Start the Frontend
 
 ```bash
-# development
-$ npm run start
+# Navigate to frontend directory (when implemented)
+cd frontend
 
-# watch mode
-$ npm run start:dev
+# Install dependencies
+npm install
 
-# production mode
-$ npm run start:prod
+# Start development server
+npm run dev
 ```
 
-## Run tests
+**Frontend will be available at:** http://localhost:5173
+
+## Project Structure
+
+```
+todoist-app/
+├── backend/                  # NestJS backend API
+│   ├── src/                 # Source code
+│   ├── Dockerfile           # Backend container config
+│   ├── package.json         # Backend dependencies
+│   └── README.md            # Backend documentation
+├── docs/                    # Project documentation
+│   ├── brief.md            # Project brief
+│   ├── prd.md              # Product requirements
+│   ├── ui-architecture.md  # Frontend architecture
+│   └── backend-architecture.md  # Backend architecture
+├── docker-compose.yml       # Multi-container orchestration
+└── README.md               # This file
+```
+
+## Tech Stack
+
+### Backend
+- **Framework:** NestJS 10.3.2
+- **Language:** TypeScript 5.3.3
+- **Runtime:** Node.js 20.11.0 LTS
+- **Database:** PostgreSQL 16.1
+- **ORM:** TypeORM 0.3.20
+- **Cache:** Redis 7.2
+- **Authentication:** JWT with Passport.js
+- **Validation:** class-validator
+- **Documentation:** Swagger/OpenAPI
+
+### Frontend (Planned)
+- **Framework:** React 18+
+- **Build Tool:** Vite 5+
+- **Styling:** CSS Modules
+- **State:** React Hooks
+- **Testing:** Jest + React Testing Library
+
+## Documentation
+
+Comprehensive documentation is available in the `docs/` directory:
+
+- **[Project Brief](./docs/brief.md)** - Initial project scope and goals
+- **[PRD](./docs/prd.md)** - Product requirements with user stories
+- **[Frontend Architecture](./docs/ui-architecture.md)** - React app architecture
+- **[Backend Architecture](./docs/backend-architecture.md)** - NestJS API architecture
+- **[Backend README](./backend/README.md)** - Backend setup and development guide
+
+## API Endpoints
+
+### Health Check
+- `GET /api/v1` - Welcome message
+- `GET /api/v1/health` - Health status
+
+### Authentication (To Be Implemented)
+- `POST /api/v1/auth/register` - User registration
+- `POST /api/v1/auth/login` - User login (returns JWT)
+- `GET /api/v1/auth/profile` - Get current user
+
+### Tasks (To Be Implemented)
+- `GET /api/v1/tasks` - List all user tasks
+- `POST /api/v1/tasks` - Create new task
+- `GET /api/v1/tasks/:id` - Get single task
+- `PATCH /api/v1/tasks/:id` - Update task
+- `DELETE /api/v1/tasks/:id` - Delete task
+
+## Development Status
+
+### ✅ Completed
+- [x] Project setup and documentation
+- [x] Backend architecture design
+- [x] Frontend architecture design
+- [x] Docker Compose configuration
+- [x] NestJS project scaffolding
+- [x] Basic health check endpoints
+
+### 🚧 In Progress
+- [ ] Backend implementation (Auth, Tasks, Users modules)
+- [ ] Database migrations
+- [ ] Unit and integration tests
+- [ ] Frontend implementation
+- [ ] Frontend-Backend integration
+
+### 📋 Planned
+- [ ] Production deployment
+- [ ] CI/CD pipeline
+- [ ] Monitoring and logging
+- [ ] Performance optimization
+
+## Development Workflow
+
+### Backend Development
 
 ```bash
-# unit tests
-$ npm run test
+# Start all services
+docker-compose up -d
 
-# e2e tests
-$ npm run test:e2e
+# View API logs
+docker-compose logs -f api
 
-# test coverage
-$ npm run test:cov
+# Run tests
+docker-compose exec api npm test
+
+# Run migrations
+docker-compose exec api npm run migration:run
+
+# Stop services
+docker-compose down
+```
+
+### Database Access
+
+```bash
+# PostgreSQL CLI
+docker-compose exec postgres psql -U todoist_user -d todoist
+
+# Redis CLI
+docker-compose exec redis redis-cli
+```
+
+## Environment Configuration
+
+Copy `.env.example` files and configure:
+
+```bash
+# Backend environment
+cp backend/.env.example backend/.env
+```
+
+**Important:** Change these values in production:
+- `JWT_SECRET` - Use a strong random string
+- `DB_PASSWORD` - Use a strong password
+- `CORS_ORIGIN` - Set to your frontend URL
+
+## Testing
+
+### Backend Tests
+
+```bash
+# Unit tests
+docker-compose exec api npm test
+
+# E2E tests
+docker-compose exec api npm run test:e2e
+
+# Test coverage
+docker-compose exec api npm run test:cov
 ```
 
 ## Deployment
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+### Production Checklist
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+- [ ] Set strong `JWT_SECRET`
+- [ ] Set strong `DB_PASSWORD`
+- [ ] Configure `CORS_ORIGIN` to production URL
+- [ ] Set `NODE_ENV=production`
+- [ ] Disable Swagger in production
+- [ ] Enable HTTPS
+- [ ] Set up reverse proxy (Nginx)
+- [ ] Configure database backups
+- [ ] Set up monitoring
+
+### Docker Production Build
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+# Build production images
+docker-compose -f docker-compose.prod.yml build
+
+# Start production containers
+docker-compose -f docker-compose.prod.yml up -d
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+## Contributing
 
-## Resources
+1. Create a feature branch
+2. Implement changes with tests
+3. Run linting and formatting
+4. Create a pull request
 
-Check out a few resources that may come in handy when working with NestJS:
+## Troubleshooting
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+### Services Won't Start
 
-## Support
+```bash
+# Check service status
+docker-compose ps
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+# View logs
+docker-compose logs
 
-## Stay in touch
+# Rebuild containers
+docker-compose down
+docker-compose build
+docker-compose up -d
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+### Port Conflicts
+
+If ports 3000, 5432, or 6379 are in use:
+1. Stop conflicting services
+2. Or modify ports in `docker-compose.yml`
+
+### Database Issues
+
+```bash
+# Reset database (WARNING: deletes all data)
+docker-compose down -v
+docker-compose up -d
+docker-compose exec api npm run migration:run
+```
 
 ## License
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+MIT
+
+## Support
+
+For issues and questions:
+- Check the documentation in `docs/`
+- Review backend README: `backend/README.md`
+- Check architecture documents for technical details
+
+---
+
+**Current Status:** Backend infrastructure complete, ready for feature implementation.
+
+**Next Steps:** Implement Auth and Tasks modules according to the PRD user stories.
